@@ -191,19 +191,29 @@ Pembayaran memakai **Midtrans Sandbox**, yaitu mode uji coba tanpa uang asli.
 
 Untuk mencoba pembayaran, ikuti data uji di dokumentasi sandbox Midtrans (kartu uji, simulator pembayaran).
 
+#### Webhook notifikasi pembayaran
+
+Status pembayaran diperbarui otomatis lewat webhook di `POST /midtrans/notification` (tanpa login, dijaga verifikasi signature dengan Server Key). Isi alamat publik webhook di dashboard Midtrans Sandbox, menu **Settings, Payment, Notification URL**. Server lokal tidak bisa dijangkau Midtrans, jadi pakai tunnel seperti ngrok atau Cloudflare Tunnel.
+
+Untuk menguji tanpa tunnel, kirim notifikasi simulasi ke server lokal:
+
+```bash
+php artisan midtrans:simulate NOMOR-PESANAN --status=settlement
+```
+
+Status yang tersedia: `settlement`, `pending`, `expire`, `cancel`, `deny`. Tombol "Cek status" di halaman pesanan tetap ada sebagai cadangan.
+
 > **Pengguna Windows:** kalau muncul error `SSL certificate ... unable to get local issuer certificate` saat memanggil Midtrans, unduh `cacert.pem` dari curl.se, lalu isi `curl.cainfo` dan `openssl.cafile` di `php.ini` dengan jalur file tersebut dan mulai ulang server.
 
 ---
 
 ## Status dan Rencana Pengembangan
 
-Proyek ini masih dikembangkan. Yang sudah berjalan: peran pengguna, katalog, kelola dan tinjau buku, Pustaka Saya, keranjang, checkout, dan pembayaran Midtrans sandbox.
+Proyek ini masih dikembangkan. Yang sudah berjalan: peran pengguna, katalog, kelola dan tinjau buku, Pustaka Saya, keranjang, checkout, pembayaran Midtrans sandbox, webhook notifikasi pembayaran, halaman pendapatan penulis (saldo royalti, penjualan per buku, riwayat penjualan), serta review dan rating buku.
 
 Rencana berikutnya:
-- Webhook notifikasi Midtrans beserta verifikasi tanda tangan
-- Review dan rating buku
 - Form laporan buku dari pembaca
-- Saldo royalti dan penarikan untuk penulis
+- Penarikan saldo royalti untuk penulis
 - Pengujian otomatis untuk alur pembayaran
 - Deploy ke server online
 

@@ -71,6 +71,15 @@
                                 </a>
                             </p>
                         @endif
+
+                        @if ($ratingSummary['count'] > 0)
+                            <a href="#ulasan"
+                                class="mt-2 inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+                                <x-stars :rating="$ratingSummary['avg']" class="text-base" />
+                                <span class="font-semibold text-gray-900">{{ number_format($ratingSummary['avg'], 1, ',', '.') }}</span>
+                                <span>({{ $ratingSummary['count'] }} ulasan)</span>
+                            </a>
+                        @endif
                     </div>
 
                     {{-- Kategori --}}
@@ -266,6 +275,135 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Ulasan --}}
+            <section id="ulasan" class="lc-glass-card p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-lg font-bold text-gray-900">
+                        Ulasan pembaca
+                    </h2>
+
+                    @if ($ratingSummary['count'] > 0)
+                        <div class="flex items-center gap-2 text-sm text-gray-600">
+                            <x-stars :rating="$ratingSummary['avg']" class="text-lg" />
+                            <span class="font-semibold text-gray-900">{{ number_format($ratingSummary['avg'], 1, ',', '.') }}</span>
+                            <span>({{ $ratingSummary['count'] }} ulasan)</span>
+                        </div>
+                    @endif
+                </div>
+
+                {{-- Form ulasan --}}
+                @guest
+                    <p class="text-sm text-gray-600">
+                        <a href="{{ route('login') }}" class="font-semibold text-blue-700 hover:underline">Masuk</a>
+                        dan miliki buku ini untuk menulis ulasan.
+                    </p>
+                @else
+                    @if ($isAdmin)
+                        {{-- admin tidak menulis ulasan --}}
+                    @elseif ($isOwnBook)
+                        <p class="text-sm text-gray-500">
+                            Anda tidak bisa mengulas buku milik sendiri.
+                        </p>
+                    @elseif ($owned)
+                        <form method="POST"
+                            action="{{ route('reviews.store', ['book' => $book->slug]) }}"
+                            x-data="{ rating: {{ (int) old('rating', $myReview->rating ?? 0) }}, hover: 0 }"
+                            class="rounded-2xl border border-white/70 bg-white/50 p-4 space-y-3">
+                            @csrf
+
+                            <p class="text-sm font-semibold text-gray-800">
+                                {{ $myReview ? 'Ubah ulasan Anda' : 'Tulis ulasan Anda' }}
+                            </p>
+
+                            <div class="flex items-center gap-1" @mouseleave="hover = 0">
+                                @for ($i = 1; $i <= 5; $i++)
+                                    <button type="button"
+                                        @click="rating = {{ $i }}"
+                                        @mouseenter="hover = {{ $i }}"
+                                        class="text-3xl leading-none transition-colors"
+                                        :class="(hover || rating) >= {{ $i }} ? 'text-amber-500' : 'text-gray-300'"
+                                        aria-label="Beri {{ $i }} bintang">★</button>
+                                @endfor
+
+                                <span class="ml-2 text-xs text-gray-500" x-show="rating === 0">Pilih bintang</span>
+                            </div>
+
+                            <input type="hidden" name="rating" x-model="rating">
+
+                            @error('rating')
+                                <p class="text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+
+                            <textarea name="comment" rows="3" maxlength="1000"
+                                placeholder="Ceritakan pendapat Anda tentang buku ini (opsional)"
+                                class="w-full rounded-xl border-gray-300/70 bg-white/70 text-sm focus:border-blue-400 focus:ring-blue-400">{{ old('comment', $myReview->comment ?? '') }}</textarea>
+
+                            @error('comment')
+                                <p class="text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+
+                            <button type="submit" class="{{ $btn }} lc-primary-button">
+                                {{ $myReview ? 'Simpan perubahan' : 'Kirim ulasan' }}
+                            </button>
+                        </form>
+
+                        @if ($myReview)
+                            <form method="POST"
+                                action="{{ route('reviews.destroy', ['book' => $book->slug]) }}"
+                                onsubmit="return confirm('Hapus ulasan Anda?')">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="text-xs font-medium text-red-600 hover:underline">
+                                    Hapus ulasan saya
+                                </button>
+                            </form>
+                        @endif
+                    @else
+                        <p class="text-sm text-gray-500">
+                            Hanya pembaca yang memiliki buku ini yang dapat menulis ulasan.
+                        </p>
+                    @endif
+                @endguest
+
+                {{-- Daftar ulasan --}}
+                <div class="space-y-3">
+                    @forelse ($reviews as $review)
+                        <article class="rounded-2xl border border-white/70 bg-white/50 p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-semibold text-gray-900">{{ $review->user?->name }}</span>
+
+                                    @if ($myReview && $review->id === $myReview->id)
+                                        <span class="lc-glass-badge">Ulasan Anda</span>
+                                    @endif
+                                </div>
+
+                                <span class="text-xs text-gray-500">
+                                    {{ $review->updated_at->timezone('Asia/Jakarta')->format('d M Y') }}
+                                </span>
+                            </div>
+
+                            <x-stars :rating="$review->rating" class="mt-1 text-base" />
+
+                            @if ($review->comment)
+                                <p class="mt-2 text-sm leading-relaxed text-gray-700 whitespace-pre-line">{{ $review->comment }}</p>
+                            @endif
+                        </article>
+                    @empty
+                        <p class="text-sm text-gray-600">
+                            Belum ada ulasan untuk buku ini.
+                        </p>
+                    @endforelse
+
+                    @if ($reviews->hasPages())
+                        <div>
+                            {{ $reviews->links() }}
+                        </div>
+                    @endif
+                </div>
+            </section>
         </div>
     </div>
 </x-catalog-layout>

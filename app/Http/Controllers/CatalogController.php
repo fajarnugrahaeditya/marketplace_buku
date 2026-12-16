@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\CartItem;
 use App\Models\Category;
 use App\Models\Library;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -27,7 +28,9 @@ class CatalogController extends Controller
 
         $query = Book::query()
             ->where('status', 'published')
-            ->with('author:user_id,pen_name');
+            ->with('author:user_id,pen_name')
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews');
 
         if ($q !== '') {
             $like = '%'.addcslashes($q, '%_\\').'%';
@@ -108,7 +111,23 @@ class CatalogController extends Controller
                 ->exists()
             : false;
 
-        return view('catalog.show', compact('book', 'owned', 'isOwnBook', 'inCart'));
+        $ratingSummary = [
+            'avg' => (float) $book->reviews()->avg('rating'),
+            'count' => $book->reviews()->count(),
+        ];
+
+        $reviews = $book->reviews()
+            ->with('user:id,name')
+            ->latest('updated_at')
+            ->latest('id')
+            ->paginate(10)
+            ->fragment('ulasan');
+
+        $myReview = $user
+            ? Review::where('user_id', $user->id)->where('book_id', $book->id)->first()
+            : null;
+
+        return view('catalog.show', compact('book', 'owned', 'isOwnBook', 'inCart', 'ratingSummary', 'reviews', 'myReview'));
     }
 
     /** Pratinjau PDF: wajib login, dibuka langsung di browser. */

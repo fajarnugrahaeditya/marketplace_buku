@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\Library;
 use App\Models\Report;
 use App\Models\User;
+use App\Services\AuthorEarnings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -47,7 +48,7 @@ class DashboardController extends Controller
     }
 
     /** Dashboard penulis. */
-    public function author(Request $request): View
+    public function author(Request $request, AuthorEarnings $earnings): View
     {
         $user = $request->user();
 
@@ -83,6 +84,7 @@ class DashboardController extends Controller
             'followers' => $followers,
             'attention' => $attention,
             'topBooks' => $topBooks,
+            'earnings' => $earnings->summary($user->id),
         ]);
     }
 

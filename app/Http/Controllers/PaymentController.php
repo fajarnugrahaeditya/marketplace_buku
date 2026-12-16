@@ -104,7 +104,7 @@ class PaymentController extends Controller
         return response()->json(['token' => $result['token']]);
     }
 
-    /** Cek status pembayaran ke Midtrans lalu perbarui pesanan. Berguna selama webhook belum aktif. */
+    /** Cek status pembayaran ke Midtrans lalu perbarui pesanan. Cadangan kalau notifikasi webhook terlambat atau belum sampai. */
     public function check(Request $request, Order $order): RedirectResponse
     {
         abort_unless((int) $order->user_id === (int) $request->user()->id, 404);

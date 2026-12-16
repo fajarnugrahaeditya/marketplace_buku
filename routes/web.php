@@ -10,12 +10,15 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Author\ProfileController as AuthorProfileController;
+use App\Http\Controllers\Author\EarningsController as AuthorEarningsController;
 use App\Http\Controllers\Admin\BookReviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\MidtransWebhookController;
 
 // Setelah login, arahkan sesuai role
 Route::get('/dashboard', function (Request $request) {
@@ -41,6 +44,7 @@ Route::middleware(['auth', 'role:reader'])->group(function () {
 
 Route::middleware(['auth', 'role:author'])->prefix('penulis')->name('author.')->group(function () {
     Route::get('/', [DashboardController::class, 'author'])->name('dashboard');
+    Route::get('pendapatan', [AuthorEarningsController::class, 'index'])->name('earnings');
     Route::get('profil', [AuthorProfileController::class, 'edit'])->name('profile.edit');
     Route::put('profil', [AuthorProfileController::class, 'update'])->name('profile.update');
     Route::resource('buku', AuthorBookController::class)
@@ -69,6 +73,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('laporan', [AdminReportController::class, 'index'])->name('reports.index');
     Route::patch('laporan/{report}', [AdminReportController::class, 'update'])->name('reports.update');
 });
+// Webhook Midtrans: dipanggil server Midtrans, tanpa login dan tanpa CSRF (dijaga signature)
+Route::post('/midtrans/notification', [MidtransWebhookController::class, 'handle'])->name('midtrans.notification');
+
 // Publik: katalog, detail buku, profil penulis
 Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/buku/{book:slug}', [CatalogController::class, 'show'])->name('catalog.show');
@@ -83,6 +90,8 @@ Route::middleware(['auth', 'role:reader,author,admin'])->group(function () {
 Route::middleware(['auth', 'role:reader,author'])->group(function () {
     Route::post('/buku/{book:slug}/ambil', [LibraryController::class, 'claim'])->name('library.claim');
     Route::get('/pustaka', [LibraryController::class, 'index'])->name('library.index');
+    Route::post('/buku/{book:slug}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/buku/{book:slug}/ulasan', [ReviewController::class, 'destroy'])->name('reviews.destroy');
     Route::get('/pustaka/{book}/unduh', [LibraryController::class, 'download'])->name('library.download');
     Route::post('/profil-penulis/{authorProfile}/ikuti', [AuthorPageController::class, 'follow'])->name('authors.follow');
     Route::delete('/profil-penulis/{authorProfile}/ikuti', [AuthorPageController::class, 'unfollow'])->name('authors.unfollow');

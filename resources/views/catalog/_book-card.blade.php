@@ -32,6 +32,14 @@
             {{ $book->author?->pen_name }}
         </div>
 
+        @if (($book->reviews_count ?? 0) > 0)
+            <div class="flex items-center gap-1.5 text-xs text-gray-600">
+                <x-stars :rating="$book->reviews_avg_rating" class="text-sm" />
+                <span class="font-semibold text-gray-800">{{ number_format($book->reviews_avg_rating, 1, ',', '.') }}</span>
+                <span class="text-gray-400">({{ $book->reviews_count }})</span>
+            </div>
+        @endif
+
         {{-- Harga --}}
         <div class="mt-auto pt-2">
             @if ($book->price === 0)

@@ -47,6 +47,11 @@ class Book extends Model
         return $this->belongsToMany(Category::class, 'book_category', 'book_id', 'category_id');
     }
 
+    public function reviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
     public function isFree(): bool
     {
         return $this->price === 0;

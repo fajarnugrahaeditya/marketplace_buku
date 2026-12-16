@@ -64,6 +64,9 @@
                         <x-nav-link :href="route('author.buku.index')" :active="request()->routeIs('author.buku.*')">
                             {{ __('Kelola Buku') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('author.earnings')" :active="request()->routeIs('author.earnings')">
+                            {{ __('Pendapatan') }}
+                        </x-nav-link>
                     @endif
 
                     @if ($role === 'reader')
@@ -164,6 +167,9 @@
             @if ($role === 'author')
                 <x-responsive-nav-link :href="route('author.buku.index')" :active="request()->routeIs('author.buku.*')">
                     {{ __('Kelola Buku') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('author.earnings')" :active="request()->routeIs('author.earnings')">
+                    {{ __('Pendapatan') }}
                 </x-responsive-nav-link>
             @endif
 

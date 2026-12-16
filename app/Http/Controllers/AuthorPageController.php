@@ -21,6 +21,8 @@ class AuthorPageController extends Controller
         }
 
         $books = Book::where('author_id', $authorProfile->user_id)
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->where('status', 'published')
             ->with('author:user_id,pen_name')
             ->orderByDesc('published_at')

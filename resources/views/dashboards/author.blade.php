@@ -6,7 +6,7 @@
                 Dashboard Penulis
             </h2>
             <p class="mt-1 text-sm text-white/70">
-                Pantau status buku, unduhan, dan pengikut Anda.
+                Pantau status buku, unduhan, pendapatan, dan pengikut Anda.
             </p>
         </div>
     </x-slot>
@@ -46,6 +46,11 @@
                     <a href="{{ route('author.buku.index') }}"
                         class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/80 bg-white/60 text-gray-800 text-sm font-semibold hover:bg-white/90 transition-colors">
                         Kelola buku
+                    </a>
+
+                    <a href="{{ route('author.earnings') }}"
+                        class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/80 bg-white/60 text-gray-800 text-sm font-semibold hover:bg-white/90 transition-colors">
+                        Pendapatan
                     </a>
 
                     <a href="{{ route('authors.show', ['authorProfile' => auth()->id()]) }}"
@@ -96,6 +101,27 @@
                     label="Pengikut"
                     :value="$followers"
                     :href="route('authors.show', ['authorProfile' => auth()->id()])"
+                />
+            </div>
+
+            {{-- Pendapatan --}}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <x-stat-card
+                    label="Saldo royalti"
+                    :value="'Rp'.number_format($earnings['balance'], 0, ',', '.')"
+                    :href="route('author.earnings')"
+                />
+
+                <x-stat-card
+                    label="Pendapatan bulan ini"
+                    :value="'Rp'.number_format($earnings['month'], 0, ',', '.')"
+                    :href="route('author.earnings')"
+                />
+
+                <x-stat-card
+                    label="Buku terjual"
+                    :value="$earnings['sold']"
+                    :href="route('author.earnings')"
                 />
             </div>
 
