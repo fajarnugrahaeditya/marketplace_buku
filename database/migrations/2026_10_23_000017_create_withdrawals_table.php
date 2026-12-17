@@ -22,7 +22,7 @@ return new class extends Migration
                 ->restrictOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement("ALTER TABLE withdrawals ADD CONSTRAINT chk_withdrawals_status CHECK (status IN ('requested', 'approved', 'transferred', 'rejected'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE withdrawals ADD CONSTRAINT chk_withdrawals_status CHECK (status IN ('requested', 'approved', 'transferred', 'rejected'))");
     }
 
     public function down(): void

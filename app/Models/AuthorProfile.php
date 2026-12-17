@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AuthorProfile extends Model
 {
+    use HasFactory;
+
     // Kunci utama tabel ini adalah user_id (satu pengguna, satu profil penulis)
     protected $primaryKey = 'user_id';
 

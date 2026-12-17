@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\CartItem;
 use App\Models\Category;
 use App\Models\Library;
+use App\Models\Report;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -127,7 +128,12 @@ class CatalogController extends Controller
             ? Review::where('user_id', $user->id)->where('book_id', $book->id)->first()
             : null;
 
-        return view('catalog.show', compact('book', 'owned', 'isOwnBook', 'inCart', 'ratingSummary', 'reviews', 'myReview'));
+        // Laporan pembaca ini yang masih menunggu admin (satu laporan terbuka per buku)
+        $myOpenReport = $user
+            ? Report::where('user_id', $user->id)->where('book_id', $book->id)->where('status', 'open')->exists()
+            : false;
+
+        return view('catalog.show', compact('book', 'owned', 'isOwnBook', 'inCart', 'ratingSummary', 'reviews', 'myReview', 'myOpenReport'));
     }
 
     /** Pratinjau PDF: wajib login, dibuka langsung di browser. */

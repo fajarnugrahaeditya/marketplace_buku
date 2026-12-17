@@ -25,7 +25,7 @@ return new class extends Migration
                 ->cascadeOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement('ALTER TABLE reviews ADD CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)');
+        if (DB::getDriverName() !== 'sqlite') DB::statement('ALTER TABLE reviews ADD CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)');
     }
 
     public function down(): void

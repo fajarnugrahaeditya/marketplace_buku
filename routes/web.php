@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BecomeAuthorController;
+use App\Http\Controllers\BookReportController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -92,6 +93,9 @@ Route::middleware(['auth', 'role:reader,author'])->group(function () {
     Route::get('/pustaka', [LibraryController::class, 'index'])->name('library.index');
     Route::post('/buku/{book:slug}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
     Route::delete('/buku/{book:slug}/ulasan', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+    Route::post('/buku/{book:slug}/lapor', [BookReportController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('reports.store');
     Route::get('/pustaka/{book}/unduh', [LibraryController::class, 'download'])->name('library.download');
     Route::post('/profil-penulis/{authorProfile}/ikuti', [AuthorPageController::class, 'follow'])->name('authors.follow');
     Route::delete('/profil-penulis/{authorProfile}/ikuti', [AuthorPageController::class, 'unfollow'])->name('authors.unfollow');

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Book extends Model
 {
+    use HasFactory;
+
     // author_id, slug, status, dan kolom tanggal sengaja diisi lewat kode yang eksplisit
     protected $fillable = ['title', 'synopsis', 'price', 'license_type', 'source_url', 'cover'];
 

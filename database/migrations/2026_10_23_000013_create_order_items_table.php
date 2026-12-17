@@ -25,7 +25,7 @@ return new class extends Migration
                 ->restrictOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement('ALTER TABLE order_items ADD CONSTRAINT chk_order_items_percent CHECK (royalty_percent BETWEEN 0 AND 100)');
+        if (DB::getDriverName() !== 'sqlite') DB::statement('ALTER TABLE order_items ADD CONSTRAINT chk_order_items_percent CHECK (royalty_percent BETWEEN 0 AND 100)');
     }
 
     public function down(): void

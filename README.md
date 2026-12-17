@@ -71,6 +71,8 @@ Berbeda dari toko online biasa (satu penjual), di sini banyak penulis menjual bu
 - Mengambil buku gratis, atau membeli buku berbayar lewat keranjang dan checkout
 - **Pustaka Saya:** koleksi buku yang sudah dimiliki, dengan unduhan yang hanya bisa diakses pemiliknya
 - Riwayat dan status pesanan
+- **Review dan rating** untuk buku yang dimiliki (satu ulasan per buku, bisa diubah atau dihapus)
+- **Melaporkan buku** yang dinilai melanggar (jiplakan, pelanggaran hak distribusi), dengan satu laporan terbuka per buku
 
 ### Penulis
 - Mendaftar sebagai penulis dengan menyetujui pernyataan hak distribusi
@@ -79,6 +81,7 @@ Berbeda dari toko online biasa (satu penjual), di sini banyak penulis menjual bu
 - Mengatur harga, kategori, serta status hak distribusi (karya sendiri, Creative Commons, domain publik, atau dengan izin)
 - Mengedit profil penulis (nama pena, bio, foto) dan membagikan tautan buku
 - Dashboard ringkasan buku, unduhan, dan pengikut
+- **Halaman Pendapatan:** saldo royalti, penjualan per buku, dan riwayat penjualan
 
 ### Admin
 - Meninjau buku berbayar sebelum tayang: **setujui** atau **tolak** dengan alasan
@@ -207,14 +210,56 @@ Status yang tersedia: `settlement`, `pending`, `expire`, `cancel`, `deny`. Tombo
 
 ---
 
+## Data Demo
+
+Untuk mencoba semua tampilan (katalog berisi, pesanan, ulasan, laporan) tanpa mengisi data satu per satu, jalankan seeder demo. Seeder ini sengaja tidak ikut `migrate --seed` supaya database kerja tetap bersih:
+
+```bash
+php artisan db:seed --class=DemoSeeder
+```
+
+Seeder membuat 3 penulis, 3 pembaca, 12 buku dalam berbagai status (terbit, menunggu tinjau, ditolak, di-takedown, draft), pesanan lunas, menunggu, dan kedaluwarsa, ulasan, pengikut, serta laporan. Aman dijalankan berulang. Semua akun demo memakai kata sandi `password`:
+
+| Peran | Email |
+|---|---|
+| Admin | `admin@example.com` |
+| Penulis | `nadira@example.com`, `raka@example.com`, `sari@example.com` |
+| Pembaca | `budi@example.com`, `citra@example.com`, `dian@example.com` |
+
+> Jangan jalankan di server publik. Seeder menolak berjalan saat `APP_ENV=production`.
+
+---
+
+## Pengujian Otomatis
+
+Tes memakai SQLite di memori (lihat `phpunit.xml`; ekstensi PHP `pdo_sqlite` harus aktif), jadi **tidak menyentuh database MariaDB kerjamu**. Jalankan:
+
+```bash
+php artisan test
+```
+
+Yang diuji:
+
+| Area | Contoh yang dipastikan |
+|---|---|
+| Checkout | pesanan dibuat dari keranjang, bagi hasil 90/10 dibulatkan ke bawah untuk penulis, persentase royalti dibekukan di item pesanan, penulis tidak bisa membeli bukunya sendiri, satu buku tidak bisa ada di dua pesanan belum dibayar |
+| Webhook Midtrans | signature palsu atau kosong ditolak, nominal tidak cocok diabaikan, notifikasi ganda tidak menggandakan Pustaka dan royalti, notifikasi `pending` terlambat tidak membatalkan pesanan lunas, `deny`/`cancel`/`expire` tidak memberi buku |
+| Ulasan | hanya pemilik buku yang bisa mengulas, satu ulasan per buku, rating 1 sampai 5 |
+| Laporan buku | validasi alasan, satu laporan terbuka per pengguna per buku, penulis dan admin tidak bisa memakai form, takedown menandai laporan terbuka sebagai ditinjau |
+| Unduhan | hanya pemilik yang bisa mengunduh, buku yang di-takedown diblokir sampai dipulihkan |
+
+> Migration melewati perintah `CHECK` dan trigger khusus MariaDB saat memakai SQLite, jadi aturan di tingkat database itu (misalnya larangan mengikuti diri sendiri) dijaga di MariaDB, bukan di tes.
+
+---
+
 ## Status dan Rencana Pengembangan
 
-Proyek ini masih dikembangkan. Yang sudah berjalan: peran pengguna, katalog, kelola dan tinjau buku, Pustaka Saya, keranjang, checkout, pembayaran Midtrans sandbox, webhook notifikasi pembayaran, halaman pendapatan penulis (saldo royalti, penjualan per buku, riwayat penjualan), serta review dan rating buku.
+Proyek ini masih dikembangkan. Yang sudah berjalan: peran pengguna, katalog, kelola dan tinjau buku, Pustaka Saya, keranjang, checkout, pembayaran Midtrans sandbox, webhook notifikasi pembayaran, halaman pendapatan penulis (saldo royalti, penjualan per buku, riwayat penjualan), review dan rating buku, form laporan buku dari pembaca, pengujian otomatis alur utama, dan data demo.
 
 Rencana berikutnya:
-- Form laporan buku dari pembaca
+- Kelola kategori, pengguna, dan pengaturan royalti oleh admin
+- Penjadwalan otomatis untuk pesanan kedaluwarsa
 - Penarikan saldo royalti untuk penulis
-- Pengujian otomatis untuk alur pembayaran
 - Deploy ke server online
 
 ---

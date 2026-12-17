@@ -3,6 +3,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Alpine: sembunyikan elemen x-cloak sampai Alpine siap, supaya tidak berkedip */
+[x-cloak] {
+    display: none !important;
+}
+
 /* =====================================================
    LITERA COMMERCE
    APPLE CLEAN GLASS - MEDIUM

@@ -29,8 +29,22 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            // kolom ini ada di migration, tapi perlu diisi agar model di memori sama dengan isi database
+            'role' => 'reader',
+            'is_active' => true,
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /** Pengguna dengan peran penulis (profil penulis dibuat lewat AuthorProfileFactory). */
+    public function author(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'author']);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'admin']);
     }
 
     /**

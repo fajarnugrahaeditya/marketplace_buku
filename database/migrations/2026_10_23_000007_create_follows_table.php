@@ -24,12 +24,12 @@ return new class extends Migration
         // AB-14: tidak boleh mengikuti diri sendiri.
         // CHECK tidak bisa dipakai di MariaDB karena kolom ini bagian dari foreign key,
         // jadi dijaga dengan trigger satu pernyataan.
-        DB::unprepared('CREATE TRIGGER trg_follows_no_self BEFORE INSERT ON follows FOR EACH ROW SET NEW.user_id = IF(NEW.user_id = NEW.author_id, NULL, NEW.user_id)');
+        if (DB::getDriverName() !== 'sqlite') DB::unprepared('CREATE TRIGGER trg_follows_no_self BEFORE INSERT ON follows FOR EACH ROW SET NEW.user_id = IF(NEW.user_id = NEW.author_id, NULL, NEW.user_id)');
     }
 
     public function down(): void
     {
-        DB::unprepared('DROP TRIGGER IF EXISTS trg_follows_no_self');
+        if (DB::getDriverName() !== 'sqlite') DB::unprepared('DROP TRIGGER IF EXISTS trg_follows_no_self');
         Schema::dropIfExists('follows');
     }
 };

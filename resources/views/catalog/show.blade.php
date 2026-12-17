@@ -272,6 +272,48 @@
                             </button>
                         </div>
 
+                        {{-- Laporkan buku --}}
+                        @auth
+                            @unless ($isAdmin || $isOwnBook)
+                                @if ($myOpenReport)
+                                    <p id="lapor" class="text-xs text-gray-500">
+                                        Laporan Anda untuk buku ini sedang ditinjau admin.
+                                    </p>
+                                @else
+                                    <div id="lapor" x-data="{ open: {{ $errors->report->any() ? 'true' : 'false' }} }">
+                                        <button type="button" @click="open = !open"
+                                            class="text-xs font-medium text-gray-500 hover:text-red-600 hover:underline">
+                                            Laporkan buku ini
+                                        </button>
+
+                                        <form x-show="open" x-cloak method="POST"
+                                            action="{{ route('reports.store', ['book' => $book->slug]) }}"
+                                            class="mt-3 rounded-2xl border border-white/70 bg-white/50 p-4 space-y-3">
+                                            @csrf
+
+                                            <label for="report_reason" class="block text-sm font-semibold text-gray-800">
+                                                Apa masalah pada buku ini?
+                                            </label>
+                                            <p class="text-xs text-gray-500">
+                                                Contoh: buku ini menjiplak karya orang lain atau melanggar hak distribusi.
+                                            </p>
+
+                                            <textarea id="report_reason" name="reason" rows="3" maxlength="1000" required
+                                                class="w-full rounded-xl border-gray-300/70 bg-white/70 text-sm focus:border-blue-400 focus:ring-blue-400">{{ old('reason') }}</textarea>
+
+                                            @error('reason', 'report')
+                                                <p class="text-xs text-red-600">{{ $message }}</p>
+                                            @enderror
+
+                                            <button type="submit" class="{{ $btn }} lc-primary-button">
+                                                Kirim laporan
+                                            </button>
+                                        </form>
+                                    </div>
+                                @endif
+                            @endunless
+                        @endauth
+
                     </div>
                 </div>
             </div>

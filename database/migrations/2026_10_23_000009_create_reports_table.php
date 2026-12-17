@@ -23,7 +23,7 @@ return new class extends Migration
                 ->cascadeOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement("ALTER TABLE reports ADD CONSTRAINT chk_reports_status CHECK (status IN ('open', 'reviewed', 'closed'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE reports ADD CONSTRAINT chk_reports_status CHECK (status IN ('open', 'reviewed', 'closed'))");
     }
 
     public function down(): void

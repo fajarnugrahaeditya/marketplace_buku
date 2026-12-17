@@ -22,7 +22,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::statement("ALTER TABLE users ADD CONSTRAINT chk_users_role CHECK (role IN ('reader', 'author', 'admin'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE users ADD CONSTRAINT chk_users_role CHECK (role IN ('reader', 'author', 'admin'))");
 
         // dibutuhkan fitur reset password bawaan Laravel
         Schema::create('password_reset_tokens', function (Blueprint $table) {

@@ -22,7 +22,7 @@ return new class extends Migration
                 ->restrictOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement("ALTER TABLE orders ADD CONSTRAINT chk_orders_status CHECK (status IN ('pending', 'paid', 'expired', 'cancelled'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE orders ADD CONSTRAINT chk_orders_status CHECK (status IN ('pending', 'paid', 'expired', 'cancelled'))");
     }
 
     public function down(): void

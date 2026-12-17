@@ -22,7 +22,7 @@ return new class extends Migration
                 ->cascadeOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement("ALTER TABLE book_files ADD CONSTRAINT chk_book_files_type CHECK (type IN ('full', 'preview'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE book_files ADD CONSTRAINT chk_book_files_type CHECK (type IN ('full', 'preview'))");
     }
 
     public function down(): void

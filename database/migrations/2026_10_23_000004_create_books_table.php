@@ -30,10 +30,10 @@ return new class extends Migration
                 ->restrictOnDelete()->cascadeOnUpdate();
         });
 
-        DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_status CHECK (status IN ('draft', 'pending', 'published', 'rejected', 'taken_down', 'archived'))");
-        DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_license CHECK (license_type IN ('own_work', 'creative_commons', 'public_domain', 'with_permission'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_status CHECK (status IN ('draft', 'pending', 'published', 'rejected', 'taken_down', 'archived'))");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_license CHECK (license_type IN ('own_work', 'creative_commons', 'public_domain', 'with_permission'))");
         // AB-08 dan AB-10: karya bukan milik sendiri wajib punya tautan sumber atau bukti izin
-        DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_source CHECK (license_type = 'own_work' OR source_url IS NOT NULL)");
+        if (DB::getDriverName() !== 'sqlite') DB::statement("ALTER TABLE books ADD CONSTRAINT chk_books_source CHECK (license_type = 'own_work' OR source_url IS NOT NULL)");
     }
 
     public function down(): void
