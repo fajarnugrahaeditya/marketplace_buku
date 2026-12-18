@@ -1,47 +1,45 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<x-auth-split-layout title="Masuk">
+    <div class="mx-auto w-full max-w-sm">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Masuk</h1>
+        <p class="mt-3 text-sm text-slate-700">
+            Belum punya akun?
+            <a href="{{ route('register') }}"
+               class="font-semibold text-slate-900 underline underline-offset-2 transition-colors hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+                Daftar
+            </a>
+        </p>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <x-auth-session-status class="mt-6 !text-green-800" :status="session('status')" />
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
+            @csrf
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <x-auth-input name="email" label="Email" type="email" :value="old('email')"
+                placeholder="nama@email.com" autocomplete="username" autofocus />
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+            <x-auth-password autocomplete="current-password" />
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+            {{-- Ingat saya dan lupa kata sandi --}}
+            <div class="flex items-center justify-between gap-4">
+                <label for="remember_me" class="inline-flex items-center gap-2.5">
+                    <input id="remember_me" name="remember" type="checkbox"
+                           class="h-4 w-4 rounded border-slate-500 text-slate-800 focus:ring-slate-600">
+                    <span class="text-sm text-slate-800">Ingat saya</span>
+                </label>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}"
+                       class="text-sm font-medium text-slate-800 underline underline-offset-2 transition-colors hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+                        Lupa kata sandi?
+                    </a>
+                @endif
+            </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+            <button type="submit"
+                    class="lc-primary-button w-full px-4 py-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+                Masuk
+            </button>
+        </form>
+    </div>
+</x-auth-split-layout>

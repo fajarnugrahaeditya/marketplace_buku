@@ -61,7 +61,7 @@
                     @forelse ($recentLibrary as $item)
                         @php($book = $item->book)
 
-                        <div class="flex items-center gap-3 rounded-xl border border-white/60 bg-white/40 p-3">
+                        <div class="flex items-center gap-3 rounded-xl border border-white/60 bg-white/70 p-3">
                             <img
                                 src="{{ asset('storage/'.$book->cover) }}"
                                 alt="Cover {{ $book->title }}"
@@ -74,7 +74,7 @@
                                     {{ $book->title }}
                                 </a>
 
-                                <div class="mt-1 text-xs text-gray-500">
+                                <div class="mt-1 text-xs text-slate-600">
                                     {{ $book->author?->pen_name }}
                                 </div>
                             </div>
@@ -87,8 +87,8 @@
                             @endif
                         </div>
                     @empty
-                        <div class="rounded-xl border border-white/60 bg-white/40 p-5 text-center">
-                            <p class="text-sm text-gray-600">
+                        <div class="rounded-xl border border-white/60 bg-white/70 p-5 text-center">
+                            <p class="text-sm text-slate-700">
                                 Pustaka Anda masih kosong.
                             </p>
 
@@ -109,22 +109,22 @@
                     </h3>
 
                     @if ($followingCount === 0)
-                        <div class="rounded-xl border border-white/60 bg-white/40 p-5">
-                            <p class="text-sm leading-relaxed text-gray-600">
+                        <div class="rounded-xl border border-white/60 bg-white/70 p-5">
+                            <p class="text-sm leading-relaxed text-slate-700">
                                 Anda belum mengikuti penulis. Buka profil penulis dari halaman buku, lalu tekan Ikuti.
                             </p>
                         </div>
 
                     @elseif ($fromFollowed->isEmpty())
-                        <div class="rounded-xl border border-white/60 bg-white/40 p-5">
-                            <p class="text-sm text-gray-600">
+                        <div class="rounded-xl border border-white/60 bg-white/70 p-5">
+                            <p class="text-sm text-slate-700">
                                 Penulis yang Anda ikuti belum menerbitkan buku.
                             </p>
                         </div>
 
                     @else
                         @foreach ($fromFollowed as $book)
-                            <div class="flex items-center gap-3 rounded-xl border border-white/60 bg-white/40 p-3">
+                            <div class="flex items-center gap-3 rounded-xl border border-white/60 bg-white/70 p-3">
                                 <img
                                     src="{{ asset('storage/'.$book->cover) }}"
                                     alt="Cover {{ $book->title }}"
@@ -137,7 +137,7 @@
                                         {{ $book->title }}
                                     </a>
 
-                                    <div class="mt-1 text-xs text-gray-500">
+                                    <div class="mt-1 text-xs text-slate-600">
                                         {{ $book->author?->pen_name }}
                                     </div>
                                 </div>
@@ -161,7 +161,7 @@
                         Punya karya sendiri?
                     </h3>
 
-                    <p class="mt-2 text-sm text-gray-600">
+                    <p class="mt-2 text-sm text-slate-700">
                         Daftar sebagai penulis dan terbitkan buku Anda, gratis atau berbayar.
                     </p>
                 </div>

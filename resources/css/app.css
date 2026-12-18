@@ -22,6 +22,10 @@
     --lc-navy: #1F2937;
     --lc-navy-rgb: 31 41 55;
     --lc-orange: #EA5924;
+    /* Oranye yang lebih terang untuk teks di atas latar gradasi gelap (kontras 5,4:1 atau lebih) */
+    --lc-orange-bright: #FF8A4C;
+    /* Oranye tua untuk teks di atas permukaan terang (kontras 5:1 atau lebih) */
+    --lc-orange-deep: #9A3412;
 
     /* ================================================
        PRIMARY COLORS
@@ -135,6 +139,53 @@
 
         pointer-events: none;
         z-index: -1;
+    }
+
+    /* ================================================
+       TOMBOL KEMBALI
+       Segitiga menghadap kiri, tulisan dan segitiga
+       berubah oranye saat disorot atau difokuskan
+    ================================================ */
+
+    .lc-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+
+        color: rgba(255, 255, 255, 0.92);
+
+        transition: color var(--lc-transition);
+    }
+
+    .lc-back-link__icon {
+        width: 10px;
+        height: 10px;
+        flex-shrink: 0;
+    }
+
+    .lc-back-link:hover,
+    .lc-back-link:focus-visible {
+        color: var(--lc-orange-bright);
+    }
+
+    /* Di dalam card atau permukaan terang */
+    .lc-back-link--on-light {
+        color: var(--lc-text-primary);
+    }
+
+    .lc-back-link--on-light:hover,
+    .lc-back-link--on-light:focus-visible {
+        color: var(--lc-orange-deep);
+    }
+
+    .lc-back-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+        border-radius: 6px;
     }
 
     /* ================================================

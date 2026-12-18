@@ -34,10 +34,9 @@
     <div class="py-10 sm:py-12">
         <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
 
-            <a href="{{ route('admin.books.index', ['status' => $book->status === 'pending' ? 'pending' : 'all']) }}"
-                class="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors">
-                &larr; Kembali ke daftar
-            </a>
+            <x-back-link :href="route('admin.books.index', ['status' => $book->status === 'pending' ? 'pending' : 'all'])">
+                Kembali ke daftar
+            </x-back-link>
 
             @if (session('status'))
                 <div class="rounded-2xl border border-green-200 bg-green-50/90 p-4 text-sm text-green-800 shadow-sm">

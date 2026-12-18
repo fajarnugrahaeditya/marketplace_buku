@@ -17,10 +17,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
 
             {{-- Kembali ke katalog --}}
-            <a href="{{ route('catalog.index') }}"
-                class="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors">
-                &larr; Kembali ke katalog
-            </a>
+            <x-back-link :href="route('catalog.index')">Kembali ke katalog</x-back-link>
 
             {{-- Notifikasi --}}
             @if (session('status'))

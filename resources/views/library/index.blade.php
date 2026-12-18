@@ -50,7 +50,7 @@
                     @foreach ($items as $item)
                         @php($book = $item->book)
 
-                        <div class="flex gap-4 overflow-hidden rounded-2xl border border-white/70 bg-white/60 p-4 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-xl">
+                        <div class="flex gap-4 overflow-hidden rounded-2xl border border-white/70 bg-white/90 p-4 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
 
                             {{-- Book Cover --}}
                             <div class="h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-white/50 shadow-sm">
@@ -64,15 +64,15 @@
                             {{-- Book Information --}}
                             <div class="flex min-w-0 flex-1 flex-col">
                                 <a href="{{ route('catalog.show', ['book' => $book->slug]) }}"
-                                    class="line-clamp-2 font-semibold leading-snug text-gray-900 transition-colors hover:text-blue-700 hover:underline">
+                                    class="line-clamp-2 font-semibold leading-snug text-slate-900 transition-colors hover:text-blue-700 hover:underline">
                                     {{ $book->title }}
                                 </a>
 
-                                <div class="mt-1 text-sm text-gray-600">
+                                <div class="mt-1 text-sm font-medium text-slate-600">
                                     {{ $book->author?->pen_name }}
                                 </div>
 
-                                <div class="mt-2 text-xs leading-relaxed text-gray-500">
+                                <div class="mt-2 text-xs leading-relaxed text-slate-600">
                                     Ditambahkan {{ $item->created_at?->format('d/m/Y') }}
                                     &middot;
                                     Diunduh {{ $item->download_count }} kali
@@ -83,7 +83,7 @@
                                         <span class="inline-flex rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700">
                                             Tidak tersedia
                                         </span>
-                                        <p class="mt-1 text-xs text-gray-500">
+                                        <p class="mt-1 text-xs text-slate-600">
                                             Buku ditarik dari katalog.
                                         </p>
                                     @else

@@ -54,9 +54,7 @@
                         </button>
                     </form>
 
-                    <a href="{{ route('cart.index') }}" class="text-sm font-medium text-gray-700 underline hover:text-gray-900">
-                        Kembali ke keranjang
-                    </a>
+                    <x-back-link :href="route('cart.index')" tone="light">Kembali ke keranjang</x-back-link>
                 </div>
             </div>
         </div>

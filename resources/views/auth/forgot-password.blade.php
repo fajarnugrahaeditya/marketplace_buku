@@ -1,25 +1,27 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+<x-auth-split-layout title="Lupa kata sandi">
+    <div class="mx-auto w-full max-w-sm">
+
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Lupa kata sandi?</h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+            Tidak masalah. Masukkan email akunmu dan kami akan mengirim tautan untuk membuat kata sandi baru.
+        </p>
+
+        <x-auth-session-status class="mt-6 !text-green-800" :status="session('status')" />
+
+        <form method="POST" action="{{ route('password.email') }}" class="mt-8 space-y-5">
+            @csrf
+
+            <x-auth-input name="email" label="Email" type="email" :value="old('email')"
+                placeholder="nama@email.com" autofocus />
+
+            <button type="submit"
+                    class="lc-primary-button w-full px-4 py-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+                Kirim tautan reset
+            </button>
+        </form>
+
+        <div class="mt-6">
+            <x-back-link :href="route('login')" tone="light">Kembali ke halaman masuk</x-back-link>
+        </div>
     </div>
-
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+</x-auth-split-layout>

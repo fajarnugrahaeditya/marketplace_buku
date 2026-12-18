@@ -14,10 +14,10 @@
                 </p>
             </div>
 
-            <a href="{{ route('author.dashboard') }}"
-                class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-[#1F2937] px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#304F78] hover:shadow-xl">
+            <x-back-link :href="route('author.dashboard')"
+                class="justify-center rounded-xl border border-white/20 bg-[#1F2937] px-5 py-3 text-xs font-semibold uppercase tracking-widest !text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#111827] hover:!text-[var(--lc-orange-bright)] hover:shadow-xl focus-visible:!text-[var(--lc-orange-bright)]">
                 Kembali ke dashboard
-            </a>
+            </x-back-link>
         </div>
     </x-slot>
 
